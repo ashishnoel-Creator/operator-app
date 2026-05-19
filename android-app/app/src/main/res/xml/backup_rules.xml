@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Don't back up the auth token — let the user re-login on restore -->
+    <exclude domain="sharedpref" path="humyn_auth.xml" />
+</full-backup-content>

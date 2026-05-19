@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Humyn Operator App — End-to-End Flow</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Rethink+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+  :root { --orange:#FF6E42; --black:#0A0A0A; --white:#FFFFFF; --grey:#666; --tint:#FFEDE5; --border:#E5E5E5; --bg:#FAFAFA; }
+  html, body { margin:0; padding:0; font-family:'Rethink Sans',sans-serif; color:var(--black); background:var(--white); }
+  header { background:var(--black); color:var(--white); padding:20px 40px; display:flex; align-items:center; gap:14px; }
+  .mark { display:flex; gap:2px; }
+  .mark span { display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; font-family:'Fraunces',serif; font-style:italic; font-size:22px; }
+  .h-cell { background:var(--orange); color:var(--white); }
+  .y-cell { background:var(--white); color:var(--black); }
+  header h1 { margin:0; font-family:'Fraunces',serif; font-style:italic; font-weight:400; font-size:24px; letter-spacing:-0.5px; }
+  header .sub { margin-left:auto; color:#999; font-size:13px; }
+  main { max-width:1200px; margin:0 auto; padding:40px; }
+  h2 { font-family:'Fraunces',serif; font-style:italic; font-weight:400; font-size:30px; margin:0 0 4px; }
+  h3 { font-family:'Fraunces',serif; font-style:italic; font-weight:400; font-size:22px; margin:32px 0 10px; }
+  .lead { color:var(--grey); margin:0 0 28px; font-size:15px; }
+
+  .phase { display:flex; gap:20px; margin-bottom:16px; align-items:flex-start; }
+  .phase-num { flex-shrink:0; width:56px; height:56px; border-radius:28px; background:var(--orange); color:var(--white); font-family:'Fraunces',serif; font-style:italic; font-size:26px; display:flex; align-items:center; justify-content:center; }
+  .phase-body { flex:1; }
+  .phase-title { font-weight:600; font-size:17px; margin:0 0 4px; }
+  .phase-desc { color:var(--grey); font-size:14px; margin:0; }
+  .phase-tags { margin-top:8px; }
+  .tag { display:inline-block; padding:3px 10px; border-radius:12px; font-size:12px; font-weight:500; margin-right:6px; }
+  .tag-spoc { background:var(--tint); color:var(--orange); }
+  .tag-lead { background:var(--black); color:var(--white); }
+  .tag-ground { background:var(--orange); color:var(--white); }
+  .tag-logistics { background:#F0F0F0; color:var(--black); }
+  .tag-ingest { background:#E8E8E8; color:var(--black); }
+
+  .diagram { background:var(--bg); border:1px solid var(--border); border-radius:16px; padding:24px; margin:24px 0 40px; overflow-x:auto; }
+  .mermaid { display:flex; justify-content:center; }
+
+  table { width:100%; border-collapse:collapse; margin:8px 0 32px; font-size:14px; }
+  th { background:var(--black); color:var(--white); padding:12px; text-align:left; font-weight:600; }
+  td { padding:12px; border-bottom:1px solid var(--border); vertical-align:top; }
+  tr:nth-child(odd) td { background:var(--bg); }
+
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:16px 0 32px; }
+  .card { background:var(--white); border:1px solid var(--border); border-radius:12px; padding:18px; }
+  .card-title { font-weight:600; font-size:15px; margin:0 0 6px; }
+  .card-sub { color:var(--grey); font-size:13px; margin:0; }
+
+  code { background:#F5F5F5; padding:2px 6px; border-radius:4px; font-size:13px; }
+
+  footer { padding:24px 40px; color:var(--grey); font-size:12px; border-top:1px solid var(--border); margin-top:40px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="mark"><span class="h-cell">H</span><span class="y-cell">Y</span></div>
+  <h1>Operator App — End-to-End Flow</h1>
+  <span class="sub">v0.1 · May 2026</span>
+</header>
+
+<main>
+
+<h2>From recce to ingest, in 5 phases</h2>
+<p class="lead">A Site SPOC fills a form. Five phases later, video footage lands in Bangalore with full metadata attached.</p>
+
+<!-- ========== HIGH-LEVEL DIAGRAM ========== -->
+<div class="diagram">
+<div class="mermaid">
+flowchart TB
+  classDef spoc fill:#FFEDE5,stroke:#FF6E42,stroke-width:1.5px,color:#0A0A0A
+  classDef sheet fill:#FFFFFF,stroke:#0A0A0A,stroke-width:1.5px,color:#0A0A0A
+  classDef lead fill:#0A0A0A,stroke:#0A0A0A,color:#FFFFFF
+  classDef script fill:#FFEDE5,stroke:#FF6E42,stroke-width:1.5px,color:#0A0A0A
+  classDef be fill:#FFFFFF,stroke:#FF6E42,stroke-width:2px,color:#0A0A0A
+  classDef app fill:#FF6E42,stroke:#FF6E42,color:#FFFFFF
+  classDef logistics fill:#F0F0F0,stroke:#0A0A0A,color:#0A0A0A
+  classDef ingest fill:#E8E8E8,stroke:#0A0A0A,color:#0A0A0A
+
+  subgraph P1["Phase 1: Identification"]
+    A["Site SPOC<br/>recce + signs consent"]:::spoc
+    B["Site Identification Form<br/>(Apps Script)"]:::script
+    C[("Responses Sheet")]:::sheet
+    A --> B --> C
+  end
+
+  subgraph P2["Phase 2: Approval & Setup"]
+    D{"Ops Lead reviews<br/>+ assigns Ground Ops"}:::lead
+    E["Apps Script onEdit<br/>POST /admin/sites/import"]:::script
+    F["Backend creates<br/>Site · Project · TaskTypes<br/>assigns active_project_id"]:::be
+    G["Logistics dispatches<br/>cameras + SD boxes"]:::logistics
+    D -- "Approved" --> E --> F
+    F --> G
+  end
+
+  subgraph P3["Phase 3: On-Ground (THE APP)"]
+    H["Ground Ops opens app<br/>Login → Home"]:::app
+    I["Mount Camera flow<br/>50–500×/project"]:::app
+    J["Tag SD Card flow<br/>50–500×/project"]:::app
+    K["EOD Summary<br/>1×/day"]:::app
+    L["Offline outbox<br/>+ WorkManager sync"]:::be
+    H --> I & J & K
+    I & J --> L
+    L -. "syncs to" .-> F
+  end
+
+  subgraph P4["Phase 4: Ship back"]
+    M["SD boxes courier<br/>to Bangalore HQ"]:::logistics
+  end
+
+  subgraph P5["Phase 5: Ingest"]
+    N["Scan SD box QR<br/>→ lookup SD_Tag_Events"]:::ingest
+    O["Footage ingested with<br/>worker · task · date metadata"]:::ingest
+    N --> O
+  end
+
+  C --> D
+  G -. "gear arrives on-site" .-> H
+  K --> M
+  M --> N
+</div>
+</div>
+
+<!-- ========== PHASES TEXT ========== -->
+<h3>Phase-by-phase, plain English</h3>
+
+<div class="phase">
+  <div class="phase-num">1</div>
+  <div class="phase-body">
+    <p class="phase-title">Site Identification</p>
+    <p class="phase-desc">Site SPOC physically visits a factory, runs the recce, signs owner consent, fills the 36-field Site Identification Form (Apps Script web app). A row lands in the Responses sheet.</p>
+    <p class="phase-tags"><span class="tag tag-spoc">Site SPOC</span><span class="tag" style="background:#fff;border:1px solid var(--border)">Existing</span></p>
+  </div>
+</div>
+
+<div class="phase">
+  <div class="phase-num">2</div>
+  <div class="phase-body">
+    <p class="phase-title">Approval & Project Setup</p>
+    <p class="phase-desc">Ops Lead reviews the row, fills 3 new columns (Approval, Approved Cameras, Assigned Ground Ops). Apps Script trigger POSTs to backend; backend creates Site + Project + Task Types + assigns active_project_id to each Ground Ops user. Logistics dispatches cameras and SD boxes.</p>
+    <p class="phase-tags"><span class="tag tag-lead">Ops Lead</span><span class="tag tag-logistics">Logistics</span><span class="tag" style="background:var(--tint);color:var(--orange)">NEW integration</span></p>
+  </div>
+</div>
+
+<div class="phase">
+  <div class="phase-num">3</div>
+  <div class="phase-body">
+    <p class="phase-title">On-Ground Operations (The Operator App)</p>
+    <p class="phase-desc">Ground Ops arrives at site, opens the app, logs in. Active project + day number show on Home. Every camera mount creates a Mount event; every evening's SD card pairing creates an SD Tag event; EOD reconciles them. All offline-first — events queue locally and sync when online.</p>
+    <p class="phase-tags"><span class="tag tag-ground">Ground Ops</span><span class="tag" style="background:#fff;border:1px solid var(--border)">V1 deliverable</span></p>
+  </div>
+</div>
+
+<div class="phase">
+  <div class="phase-num">4</div>
+  <div class="phase-body">
+    <p class="phase-title">Ship back to Bangalore</p>
+    <p class="phase-desc">Last day: Ground Ops boxes all hardware. SD boxes ship by the fastest courier captured in the Identification Form (carrying the day's footage). Cameras + powerbanks return separately on a slower courier (they're reusable).</p>
+    <p class="phase-tags"><span class="tag tag-ground">Ground Ops</span><span class="tag tag-logistics">Logistics</span></p>
+  </div>
+</div>
+
+<div class="phase">
+  <div class="phase-num">5</div>
+  <div class="phase-body">
+    <p class="phase-title">Bangalore Ingest</p>
+    <p class="phase-desc">SD boxes arrive in HQ. Ingest team scans each box QR, looks up its SD_Tag_Events row, and instantly knows which camera / worker / task / date the footage on each card belongs to. The footage gets ingested with metadata attached — no human re-labeling. This is the payoff for Phase 3's discipline.</p>
+    <p class="phase-tags"><span class="tag tag-ingest">Ingest team</span></p>
+  </div>
+</div>
+
+<!-- ========== APP FUNCTIONS DRILLDOWN ========== -->
+<h2 style="margin-top:60px;">Inside the Operator App</h2>
+<p class="lead">Five flows. Login, Home, then three event-creating loops.</p>
+
+<div class="diagram">
+<div class="mermaid">
+flowchart LR
+  classDef screen fill:#FFFFFF,stroke:#0A0A0A,stroke-width:1.5px,color:#0A0A0A
+  classDef action fill:#FF6E42,stroke:#FF6E42,color:#FFFFFF
+  classDef api fill:#FFEDE5,stroke:#FF6E42,color:#0A0A0A
+  classDef store fill:#F0F0F0,stroke:#0A0A0A,color:#0A0A0A
+
+  L["Login"]:::screen
+  H["Home<br/>(active project · day #)"]:::screen
+
+  subgraph Mount["Mount Camera (5 screens)"]
+    M1["Scan camera QR"]:::screen
+    M2["Scan worker QR"]:::screen
+    M3["Pick task"]:::screen
+    M4["Confirm · reason · notes"]:::screen
+    M5["Done"]:::screen
+    M1 --> M2 --> M3 --> M4 --> M5
+  end
+
+  subgraph SD["Tag SD Card (2 screens)"]
+    S1["Scan camera + scan box"]:::screen
+    S2["Done"]:::screen
+    S1 --> S2
+  end
+
+  E["EOD Summary"]:::screen
+
+  OB[("Local Room outbox")]:::store
+  SY["WorkManager sync<br/>(every 15 min when online)"]:::api
+  BE["Backend / Postgres"]:::api
+
+  L --> H
+  H --> M1
+  H --> S1
+  H --> E
+  M4 --> OB
+  S1 --> OB
+  OB --> SY --> BE
+
+  style Mount fill:#FAFAFA,stroke:#E5E5E5
+  style SD fill:#FAFAFA,stroke:#E5E5E5
+</div>
+</div>
+
+<h3>Per-flow detail</h3>
+
+<div class="grid">
+  <div class="card">
+    <p class="card-title">Login</p>
+    <p class="card-sub">Email/phone + password → JWT in DataStore → auto-attached to every subsequent call.</p>
+  </div>
+  <div class="card">
+    <p class="card-title">Home</p>
+    <p class="card-sub">Name, role, active project, day #. Footer shows "All synced" or "N pending sync".</p>
+  </div>
+  <div class="card">
+    <p class="card-title">Mount Camera (5 screens)</p>
+    <p class="card-sub">QR camera → QR worker (auto-creates) → task → reason + notes → Submit (offline-first). Fires every shift, lunch, break, worker switch.</p>
+  </div>
+  <div class="card">
+    <p class="card-title">Tag SD Card (2 screens)</p>
+    <p class="card-sub">QR camera → QR box → Submit. Once per camera per day. This is the row Bangalore reads to attribute footage.</p>
+  </div>
+  <div class="card">
+    <p class="card-title">EOD Summary</p>
+    <p class="card-sub">Auto-aggregates today: mounts, workers, cameras used, SD cards tagged. Reconciliation check before submit.</p>
+  </div>
+  <div class="card">
+    <p class="card-title">Offline outbox + sync</p>
+    <p class="card-sub">Every event writes to Room first; WorkManager flushes to backend with Idempotency-Key. Survives kill, reboot, dead zones.</p>
+  </div>
+</div>
+
+<!-- ========== INTEGRATION TABLE ========== -->
+<h2 style="margin-top:60px;">Integration points</h2>
+<table>
+  <thead><tr><th>Source</th><th>Sink</th><th>Mechanism</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>Site Identification Form</td>
+      <td>Backend Sites + Projects</td>
+      <td>Apps Script <code>onEdit</code> → <code>POST /admin/sites/import</code></td>
+      <td><span class="tag" style="background:var(--tint);color:var(--orange)">To build</span></td>
+    </tr>
+    <tr>
+      <td>Operator App events</td>
+      <td>Backend Postgres</td>
+      <td>HTTPS + JWT + <code>Idempotency-Key</code> header</td>
+      <td><span class="tag" style="background:var(--black);color:var(--white)">Done</span></td>
+    </tr>
+    <tr>
+      <td>Backend events</td>
+      <td>Bangalore ingest pipeline</td>
+      <td>Daily export endpoint → pipeline pulls (V2)</td>
+      <td><span class="tag" style="background:var(--tint);color:var(--orange)">V2</span></td>
+    </tr>
+    <tr>
+      <td>Camera / SD box returns</td>
+      <td>Backend inventory status</td>
+      <td>Swagger PATCH today (admin web in V2)</td>
+      <td><span class="tag" style="background:#F0F0F0;color:var(--black)">Manual V1</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<footer>
+  Humyn Labs · Operator App PRD · End-to-end flow v0.1
+</footer>
+
+<script>
+mermaid.initialize({
+  startOnLoad: true, theme: 'base',
+  themeVariables: { primaryColor:'#FFEDE5', primaryTextColor:'#0A0A0A', primaryBorderColor:'#FF6E42', lineColor:'#0A0A0A', fontFamily:'Rethink Sans, sans-serif' },
+  flowchart: { curve:'basis', padding:16, nodeSpacing:30, rankSpacing:40 },
+});
+</script>
+
+</body>
+</html>

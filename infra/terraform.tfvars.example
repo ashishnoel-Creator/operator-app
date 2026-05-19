@@ -1,0 +1,13 @@
+# Copy to terraform.tfvars and adjust.
+
+project     = "humyn-operator"
+environment = "dev"
+region      = "ap-south-1"
+
+# Set after first ECR push, e.g.:
+# api_container_image = "123456789012.dkr.ecr.ap-south-1.amazonaws.com/humyn-operator-dev-api:v0.1.0"
+api_container_image = ""
+
+# Custom domain — leave empty for V1 (use ALB DNS directly)
+domain_name         = ""
+acm_certificate_arn = ""

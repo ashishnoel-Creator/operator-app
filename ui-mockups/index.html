@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humyn · Operator App · UI Mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,800;1,9..144,300;1,9..144,800&family=Rethink+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #FF6E42;
+    --orange-soft: #FFEDE5;
+    --orange-dark: #E55A2F;
+    --black: #0A0A0A;
+    --grey-900: #1A1A1A;
+    --grey-700: #4A4A4A;
+    --grey-500: #888888;
+    --grey-400: #B0B0B0;
+    --grey-300: #D4D4D4;
+    --grey-200: #E8E8E8;
+    --grey-100: #F4F4F4;
+    --grey-50: #FAFAFA;
+    --white: #FFFFFF;
+    --green: #1B7A3A;
+    --green-soft: #E5F6EB;
+    --red: #C0392B;
+    --red-soft: #FDEDE9;
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Rethink Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    background: var(--grey-100);
+    color: var(--black);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  /* PAGE LAYOUT */
+  .page-header {
+    background: var(--black);
+    color: var(--white);
+    padding: 20px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .page-header .logo {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 800;
+    font-size: 22px;
+  }
+  .page-header .logo span { color: var(--orange); }
+  .page-header .subtitle {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--grey-500);
+  }
+
+  .prototype-wrap {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 0;
+    min-height: calc(100vh - 64px);
+  }
+
+  /* SIDEBAR (screen list) */
+  .sidebar {
+    background: var(--white);
+    border-right: 1px solid var(--grey-300);
+    padding: 24px 0;
+    overflow-y: auto;
+    position: sticky;
+    top: 0;
+    max-height: calc(100vh - 64px);
+  }
+  .sidebar h3 {
+    font-family: var(--serif);
+    font-weight: 800;
+    font-style: italic;
+    font-size: 18px;
+    padding: 0 24px 16px;
+    color: var(--grey-700);
+  }
+  .sidebar .group {
+    padding: 12px 0;
+    border-top: 1px solid var(--grey-200);
+  }
+  .sidebar .group-title {
+    padding: 6px 24px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--grey-500);
+    font-weight: 600;
+  }
+  .sidebar .item {
+    display: block;
+    padding: 12px 24px;
+    color: var(--grey-700);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    border-left: 3px solid transparent;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .sidebar .item:hover {
+    background: var(--grey-100);
+    color: var(--black);
+  }
+  .sidebar .item.active {
+    background: var(--orange-soft);
+    color: var(--orange-dark);
+    border-left-color: var(--orange);
+    font-weight: 600;
+  }
+  .sidebar .item .step-id {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--orange);
+    margin-right: 8px;
+  }
+
+  /* PHONE FRAME AREA */
+  .frame-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px;
+    overflow-y: auto;
+  }
+  .frame-title {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 14px;
+    color: var(--grey-500);
+    margin-bottom: 8px;
+  }
+  .frame-title strong {
+    font-family: var(--sans);
+    font-style: normal;
+    font-weight: 700;
+    color: var(--black);
+  }
+  .frame-note {
+    font-size: 13px;
+    color: var(--grey-500);
+    margin-bottom: 24px;
+    max-width: 380px;
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  /* PHONE */
+  .phone {
+    width: 380px;
+    height: 780px;
+    background: var(--black);
+    border-radius: 44px;
+    padding: 12px;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.18), 0 0 0 1px var(--grey-300);
+    position: relative;
+  }
+  .phone::before {
+    content: '';
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 96px;
+    height: 28px;
+    background: var(--black);
+    border-radius: 14px;
+    z-index: 5;
+  }
+  .screen {
+    background: var(--white);
+    border-radius: 32px;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+    display: none;
+  }
+  .screen.active { display: flex; flex-direction: column; }
+
+  /* STATUS BAR (phone top) */
+  .statusbar {
+    height: 44px;
+    padding: 16px 28px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .statusbar .icons { display: flex; gap: 6px; font-size: 12px; }
+
+  /* SCREEN CONTENT */
+  .screen-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 24px 24px;
+  }
+  .screen-content.no-pad { padding: 0; }
+
+  /* COMMON UI */
+  .nav-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0 20px;
+  }
+  .nav-top .back {
+    width: 36px; height: 36px;
+    border-radius: 999px;
+    background: var(--grey-100);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 700;
+    cursor: pointer;
+  }
+  .nav-top .step-badge {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--orange);
+    font-weight: 700;
+    background: var(--orange-soft);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+
+  h1.screen-title {
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: 44px;
+    line-height: 1.0;
+    letter-spacing: -0.035em;
+    margin-bottom: 8px;
+  }
+  h1.screen-title em { font-style: italic; font-weight: 300; color: var(--orange); }
+
+  .screen-sub {
+    font-size: 15px;
+    color: var(--grey-700);
+    margin-bottom: 24px;
+    line-height: 1.45;
+  }
+
+  /* BUTTONS — Humyn-style pill CTAs */
+  .btn-primary, .btn-secondary {
+    width: 100%;
+    padding: 18px 24px;
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .btn-primary {
+    background: var(--orange);
+    color: var(--white);
+  }
+  .btn-primary:hover { background: var(--orange-dark); transform: translateY(-1px); }
+  .btn-secondary {
+    background: var(--white);
+    color: var(--black);
+    border: 1.5px solid var(--black);
+  }
+  .btn-secondary:hover { background: var(--black); color: var(--white); }
+  .btn-dark {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  /* LOGIN SCREEN — black canvas hero treatment */
+  .login-screen-bg { background: var(--black) !important; color: var(--white); }
+  .login-screen-bg .statusbar { color: var(--white); }
+  .login-hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 32px;
+    margin-top: 40px;
+  }
+  .login-eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--orange);
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+  .login-logo {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 800;
+    font-size: 88px;
+    line-height: 0.92;
+    letter-spacing: -0.05em;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .login-logo span { color: var(--orange); }
+  .login-welcome {
+    font-family: var(--serif);
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.035em;
+    margin-bottom: 16px;
+    color: var(--white);
+  }
+  .login-welcome em { font-style: italic; font-weight: 300; color: var(--orange); }
+  .login-desc {
+    color: var(--grey-400);
+    font-size: 15px;
+    margin-bottom: 40px;
+    line-height: 1.45;
+    max-width: 280px;
+  }
+  .login-actions {
+    padding: 0 32px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .google-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 18px 24px;
+    background: var(--white);
+    color: var(--black);
+    border: none;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .google-btn:hover { background: var(--orange); color: var(--white); }
+  .google-btn .gi {
+    width: 18px; height: 18px;
+    background: conic-gradient(from 0deg, #4285F4 0% 25%, #34A853 25% 50%, #FBBC04 50% 75%, #EA4335 75% 100%);
+    border-radius: 50%;
+  }
+  .login-secondary-btn {
+    background: transparent;
+    color: var(--white);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    padding: 18px 24px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--sans);
+    transition: all 0.15s;
+  }
+  .login-secondary-btn:hover { border-color: var(--white); background: rgba(255,255,255,0.05); }
+  .login-footer {
+    font-size: 10px;
+    color: var(--grey-500);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    text-align: center;
+    padding: 0 32px 24px;
+  }
+
+  /* HOME DASHBOARD */
+  .home-greeting {
+    margin-bottom: 4px;
+    font-size: 13px;
+    color: var(--grey-500);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+  }
+  .home-name {
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: 44px;
+    line-height: 1.0;
+    letter-spacing: -0.035em;
+    margin-bottom: 24px;
+  }
+  .home-name em { font-style: italic; font-weight: 300; color: var(--orange); }
+
+  .project-card {
+    background: var(--black);
+    color: var(--white);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+  .project-card .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--orange);
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .project-card .name {
+    font-family: var(--serif);
+    font-weight: 800;
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+  .project-card .meta {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    color: var(--grey-400);
+  }
+  .project-card .meta strong { color: var(--white); font-weight: 600; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .stat-card {
+    background: var(--grey-100);
+    border-radius: 16px;
+    padding: 16px;
+  }
+  .stat-card .num {
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: 32px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .stat-card .num em { font-style: italic; font-weight: 300; color: var(--orange); }
+  .stat-card .label {
+    font-size: 11px;
+    color: var(--grey-500);
+    margin-top: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+  }
+
+  .action-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .action-card {
+    background: var(--orange);
+    color: var(--white);
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .action-card:hover { transform: translateY(-2px); }
+  .action-card.secondary {
+    background: var(--white);
+    color: var(--black);
+    border: 1.5px solid var(--grey-300);
+  }
+  .action-card .icon-circle {
+    width: 56px; height: 56px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.18);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .action-card.secondary .icon-circle {
+    background: var(--orange-soft);
+    color: var(--orange);
+  }
+  .action-card .text-content { flex: 1; }
+  .action-card .title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .action-card .sub {
+    font-size: 13px;
+    opacity: 0.85;
+  }
+
+  /* BOTTOM NAV */
+  .bottom-nav {
+    height: 76px;
+    background: var(--white);
+    border-top: 1px solid var(--grey-200);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding-bottom: 8px;
+    flex-shrink: 0;
+  }
+  .bottom-nav .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: var(--grey-500);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .bottom-nav .nav-item.active { color: var(--orange); }
+  .bottom-nav .icn {
+    width: 24px; height: 24px;
+    border-radius: 6px;
+    background: currentColor;
+    opacity: 0.85;
+  }
+  .bottom-nav .icn.dot {
+    border-radius: 50%;
+    width: 8px; height: 8px;
+    margin: 8px;
+  }
+
+  /* QR SCAN VIEWFINDER */
+  .scan-area {
+    background: var(--black);
+    border-radius: 24px;
+    height: 320px;
+    margin: 16px 0 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .scan-viewfinder {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 220px;
+    height: 220px;
+  }
+  .scan-viewfinder::before, .scan-viewfinder::after,
+  .scan-viewfinder > i:first-child::before, .scan-viewfinder > i:first-child::after {
+    content: '';
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    border: 4px solid var(--orange);
+  }
+  .scan-viewfinder::before { top: 0; left: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 12px; }
+  .scan-viewfinder::after { top: 0; right: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 12px; }
+  .scan-viewfinder > i:first-child::before { bottom: 0; left: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 12px; }
+  .scan-viewfinder > i:first-child::after { bottom: 0; right: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 12px; }
+  .scan-viewfinder .line {
+    position: absolute;
+    top: 50%;
+    left: 8px; right: 8px;
+    height: 2px;
+    background: var(--orange);
+    box-shadow: 0 0 12px var(--orange);
+    animation: scan-line 2s ease-in-out infinite;
+  }
+  @keyframes scan-line {
+    0%, 100% { top: 12%; }
+    50% { top: 88%; }
+  }
+  .scan-label {
+    position: absolute;
+    bottom: 24px; left: 0; right: 0;
+    text-align: center;
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  /* INSTRUCTION */
+  .instruction {
+    background: var(--orange-soft);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--grey-900);
+    line-height: 1.4;
+    margin-bottom: 16px;
+  }
+  .instruction strong { color: var(--orange); font-weight: 700; }
+
+  /* FINGERPRINT SCREEN */
+  .fingerprint-vis {
+    background: var(--grey-100);
+    border-radius: 24px;
+    padding: 48px 24px;
+    text-align: center;
+    margin: 16px 0 24px;
+  }
+  .fingerprint-icon {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: var(--white);
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 56px;
+    color: var(--orange);
+    border: 4px solid var(--orange-soft);
+    position: relative;
+  }
+  .fingerprint-icon::after {
+    content: '';
+    position: absolute;
+    inset: -12px;
+    border: 2px solid var(--orange);
+    border-radius: 50%;
+    opacity: 0.4;
+    animation: ping 1.5s ease-in-out infinite;
+  }
+  @keyframes ping {
+    0% { transform: scale(0.9); opacity: 0.6; }
+    100% { transform: scale(1.15); opacity: 0; }
+  }
+  .fingerprint-status {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 20px;
+    color: var(--grey-700);
+  }
+
+  /* TASK GRID */
+  .task-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .task-tile {
+    background: var(--white);
+    border: 1.5px solid var(--grey-300);
+    border-radius: 14px;
+    padding: 16px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .task-tile:hover { border-color: var(--grey-500); }
+  .task-tile.selected {
+    background: var(--orange-soft);
+    border-color: var(--orange);
+  }
+  .task-tile .emoji {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+  .task-tile .name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--black);
+    line-height: 1.2;
+  }
+  .task-tile.selected .name { color: var(--orange-dark); }
+
+  /* CONFIRM SUMMARY */
+  .summary-card {
+    background: var(--grey-100);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--grey-300);
+  }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-row .label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--grey-500);
+    font-weight: 600;
+  }
+  .summary-row .value {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--black);
+  }
+  .summary-row .value em { font-style: italic; font-weight: 400; color: var(--orange); font-family: var(--serif); }
+
+  /* SUCCESS SCREEN */
+  .success-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    text-align: center;
+  }
+  .success-icon {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: var(--green-soft);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--green);
+    font-size: 48px;
+    margin-bottom: 32px;
+  }
+  .success-title {
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: 32px;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .success-title em { font-style: italic; font-weight: 300; color: var(--orange); }
+  .success-sub {
+    font-size: 15px;
+    color: var(--grey-700);
+    margin-bottom: 40px;
+    line-height: 1.5;
+    max-width: 280px;
+  }
+  .success-stats {
+    background: var(--orange-soft);
+    border-radius: 16px;
+    padding: 16px 24px;
+    margin-bottom: 40px;
+    font-size: 14px;
+    color: var(--grey-900);
+  }
+  .success-stats strong { color: var(--orange); font-weight: 700; font-size: 18px; }
+  .success-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  /* ACTIVE CAMERAS LIST */
+  .list-row {
+    background: var(--white);
+    border: 1px solid var(--grey-200);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .list-row .row-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: var(--orange-soft);
+    color: var(--orange);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .list-row .meta {
+    flex: 1;
+    min-width: 0;
+  }
+  .list-row .meta .top {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .list-row .meta .bot {
+    font-size: 12px;
+    color: var(--grey-500);
+  }
+  .list-row .time {
+    font-size: 12px;
+    color: var(--grey-500);
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .list-row .time strong {
+    display: block;
+    color: var(--black);
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  /* EOD SCREEN */
+  .eod-hero {
+    text-align: center;
+    padding: 32px 0;
+  }
+  .eod-big {
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: 88px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin-bottom: 8px;
+  }
+  .eod-big em { font-style: italic; font-weight: 300; color: var(--orange); }
+  .eod-big-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--grey-500);
+    font-weight: 600;
+  }
+  .eod-recon {
+    background: var(--green-soft);
+    color: var(--green);
+    border-radius: 18px;
+    padding: 18px 20px;
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .eod-recon .check {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--green);
+    color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .eod-recon .label { font-weight: 700; font-size: 15px; margin-bottom: 2px; }
+  .eod-recon .sub { font-size: 13px; opacity: 0.9; }
+
+  .eod-section-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--grey-500);
+    font-weight: 700;
+    margin: 24px 0 12px;
+  }
+  .eod-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--grey-200);
+    font-size: 14px;
+  }
+  .eod-row .lbl { color: var(--grey-700); }
+  .eod-row .val { font-weight: 700; color: var(--black); }
+
+  /* PROJECT PICKER */
+  .project-list-item {
+    background: var(--white);
+    border: 1.5px solid var(--grey-300);
+    border-radius: 18px;
+    padding: 18px 20px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .project-list-item:hover { border-color: var(--orange); }
+  .project-list-item.selected {
+    background: var(--orange-soft);
+    border-color: var(--orange);
+  }
+  .project-list-item .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .project-list-item .name {
+    font-family: var(--serif);
+    font-weight: 800;
+    font-style: italic;
+    font-size: 18px;
+  }
+  .project-list-item .day-badge {
+    background: var(--orange);
+    color: var(--white);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .project-list-item .meta {
+    font-size: 13px;
+    color: var(--grey-700);
+  }
+
+  /* DESIGN NOTES TAB */
+  .toggle-notes {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--black);
+    color: var(--white);
+    padding: 12px 20px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    border: none;
+    z-index: 50;
+  }
+  .toggle-notes:hover { background: var(--orange); }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <div class="logo">humyn<span>.</span></div>
+  <div class="subtitle">Operator App · UI Mockups · V0.1</div>
+</header>
+
+<div class="prototype-wrap">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h3>Screens</h3>
+
+    <div class="group">
+      <div class="group-title">Entry</div>
+      <a class="item active" data-screen="login"><span class="step-id">01</span>Login</a>
+      <a class="item" data-screen="project-picker"><span class="step-id">02</span>Project picker</a>
+      <a class="item" data-screen="home"><span class="step-id">03</span>Home dashboard</a>
+    </div>
+
+    <div class="group">
+      <div class="group-title">Mount flow</div>
+      <a class="item" data-screen="mount-1"><span class="step-id">04</span>Scan camera QR</a>
+      <a class="item" data-screen="mount-2"><span class="step-id">05</span>Identify worker</a>
+      <a class="item" data-screen="mount-3"><span class="step-id">06</span>Select task</a>
+      <a class="item" data-screen="mount-4"><span class="step-id">07</span>Confirm mount</a>
+      <a class="item" data-screen="mount-success"><span class="step-id">08</span>Mount logged</a>
+    </div>
+
+    <div class="group">
+      <div class="group-title">SD tag flow</div>
+      <a class="item" data-screen="sdtag-1"><span class="step-id">09</span>Scan camera QR</a>
+      <a class="item" data-screen="sdtag-2"><span class="step-id">10</span>Scan SD case</a>
+      <a class="item" data-screen="sdtag-success"><span class="step-id">11</span>Paired</a>
+    </div>
+
+    <div class="group">
+      <div class="group-title">Lists & EOD</div>
+      <a class="item" data-screen="active-cams"><span class="step-id">12</span>Active cameras</a>
+      <a class="item" data-screen="eod"><span class="step-id">13</span>End of day</a>
+    </div>
+  </aside>
+
+  <!-- PHONE FRAME AREA -->
+  <main class="frame-area">
+    <div id="frame-title-display" class="frame-title">Screen <strong>01 · Login</strong></div>
+    <div id="frame-note-display" class="frame-note">Operator's first screen. Sign in with Google account.</div>
+
+    <div class="phone">
+
+      <!-- SCREEN: LOGIN — Humyn-style black canvas -->
+      <div class="screen active login-screen-bg" id="screen-login">
+        <div class="statusbar"><span>9:41</span><span class="icons"><span>•••</span><span>📶</span><span>🔋</span></span></div>
+
+        <div class="login-hero">
+          <div class="login-eyebrow">Humyn · Operator</div>
+          <div class="login-logo">humyn<span>.</span></div>
+          <div style="height:48px;"></div>
+          <div class="login-welcome">Welcome <em>back</em></div>
+          <div class="login-desc">Sign in to start your shift. You'll see your active project after login.</div>
+        </div>
+
+        <div class="login-actions">
+          <button class="google-btn"><span class="gi"></span> Continue with Google</button>
+          <button class="login-secondary-btn">Sign in with phone</button>
+        </div>
+
+        <div class="login-footer">V1.0 · Internal Build</div>
+      </div>
+
+      <!-- SCREEN: PROJECT PICKER -->
+      <div class="screen" id="screen-project-picker">
+        <div class="statusbar"><span>9:42</span><span class="icons"><span>•••</span><span>📶</span><span>🔋</span></span></div>
+        <div class="screen-content">
+          <div class="nav-top">
+            <div style="font-size:14px;color:var(--grey-500);">Hi, Ashutosh</div>
+            <div style="font-size:13px;color:var(--orange);font-weight:600;">Sign out</div>
+          </div>
+          <h1 class="screen-title">Pick a <em>project</em></h1>
+          <p class="screen-sub">You're assigned to multiple projects. Pick the one you're working on today.</p>
+
+          <div class="project-list-item selected">
+            <div class="top">
+              <div class="name">Acme Foods Pune</div>
+              <div class="day-badge">Day 3 / 7</div>
+            </div>
+            <div class="meta">50 cameras · 18 mounted today</div>
+          </div>
+          <div class="project-list-item">
+            <div class="top">
+              <div class="name">Bharat Textiles Surat</div>
+              <div class="day-badge" style="background:var(--grey-500);">Closed</div>
+            </div>
+            <div class="meta">30 cameras · ended 2 days ago</div>
+          </div>
+
+          <div style="margin-top:24px;">
+            <button class="btn-primary">Continue</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN: HOME -->
+      <div class="screen" id="screen-home">
+        <div class="statusbar"><span>9:32</span><span class="icons"><span>•••</span><span>📶</span><span>🔋</span></span></div>
+        <div class="screen-content">
+          <div class="home-greeting">Good morning,</div>
+          <div class="home-name">Ashutosh <em>·</em></div>
+
+          <div class="project-card">
+            <div class="label">Active project · Day 3 of 7</div>
+            <div class="name">Acme Foods Pune</div>
+            <div class="meta">
+              <span><strong>50</strong> cameras</span>
+              <span><strong>2</strong> ops · <strong>Tarun</strong>, <strong>Aarush</strong></span>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="num">18<em>/50</em></div>
+              <div class="label">Mounted today</div>
+            </div>
+            <div class="stat-card">
+              <div class="num">0<em>/18</em></div>
+              <div class="label">SD tagged</div>
+            </div>
+          </div>
+
+          <div class="action-stack">
+            <div class="action-card" data-jump="mount-1">
+              <div class="icon-circle">📷</div>
+              <div class="text-content">
+                <div class="title">Mount a camera</div>
+                <div class="sub">Scan QR + fingerprint + task</div>
+              </div>
+              <div style="font-size:22px;">›</div>
+            </div>
+            <div class="action-card secondary" data-jump="sdtag-1">
+              <div class="icon-circle">💾</div>
+              <div class="text-content">
+                <div class="title">Tag SD card</div>
+                <div class="sub">Evening pairing flow</div>
+              </div>
+              <div style="font-size:22px;">›</div>
+            </div>
+          </div>
+        </div>
+        <div class="bottom-nav">
+          <div class="nav-item active"><div class="icn dot"></div>Home</div>
+          <div class="nav-item"><div class="icn dot"></div>Active</div>
+          <div class="nav-item" data-jump="eod"><div class="icn dot"></div>End of day</div>
+          <div class="nav-item"><div class="icn dot"></div>Profile</div>
+        </div>
+      </div>
+
+      <!-- SCREEN: MOUNT 1 (Scan camera) -->
+      <div class="screen" id="screen-mount-1">
+        <div class="statusbar"><span>9:35</span><span class="icons"><span>•••</span><span>📶</span><span>🔋</span></span></div>
+        <div class="screen-content">
+          <div class="nav-top">
+            <div class="back" data-jump="home">‹</div>
+            <div class="step-badge">Step 1 of 4</div>
+          </div>
+          <h1 class="screen-title">Scan the <em>camera QR</em></h1>
+          <p class="screen-sub">Point the camera at the QR code on the rig.</p>
+
+          <div class="scan-area">
+            <div class="scan-viewfinder">
+              <i></i>
+              <div class="line"></div>
+            </div>
+            <div class="scan-label">Centre the QR within the frame</div>
+          </div>
+
+          <div class="instruction"><strong>Tip:</strong> Hold the phone 4-6 inches from the QR. Good lighting helps.</div>
+
+          <button class="btn-primary" data-jump="mount-2">Simulate scan → CAM-001</button>
+        </div>
+      </div>
+
+      <!-- SCREEN: MOUNT 2 (Fingerprint) -->
+      <div class="screen" id="screen-mount-2">
+        <div class="statusbar"><span>9:36</span><span class="icons"><span>•••</span><span>📶</span><span>🔋</span></span></div>
+        <div class="screen-content">
+          <div class="nav-top">
+            <div class="back" data-jump="mount-1">‹</div>
+            <div class="step-badge">Step 2 of 4</div>
+          </div>
+          <h1 class="screen-title">Identify <em>the worker</em></h1>
+          <p class="screen-sub">Ask the worker to place their finger on the scanner.</p>
+
+          <div class="fingerprint-vis">
+            <div class="fingerprint-icon">☝</div>
+            <div class="fingerprint-status">Waiting for finger...</div>
+          </div>
+
+          <div class="instruction">If this is a <strong>new worker</strong>, the app will create a new Worker ID automatically.</div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <button class="btn-primary" data-jump="mount-3">Simulate fingerprint → W-007</button>
+            <button class="btn-secondary">Scan worker QR card instead</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN: MOUNT 3 (Task) -->
+      <div class="screen" id="screen-mount-3">
+        <div class="statusbar"><span>9:37</span><span class="icons"><span>•••</span><span>📶</span><span>🔋</span></span></div>
+        <div class="screen-content">
+          <div class="nav-top">
+            <div class="back" data-jump="mount-2">‹</div>
+            <div class="step-badge">Step 3 of 4</div>
+          </div>
+          <h1 class="screen-title">What's the <em>task</em>?</h1>
+          <p class="screen-sub">Pick what this worker is doing right now.</p>
+
+          <div class="task-grid">
+            <div class="task-tile selected">
+              <div class="emoji">🔧</div>
+              <div class="name">Spring Fitting</div>
+            </div>
+            <div class="task-tile">
+              <div class="emoji">🔍</div>
+              <div class="name">QC Inspection</div>
+            </div>
+            <div class="task-tile">
+              <div class="emoji">📦</div>
+              <div class="name">Packing</div>
+            </div>
+            <div class="task-tile">
+              <div class="emoji">⚙️</div>
+              <div class="name">Assembly</div>
+            </div>
+            <div class="task-tile">
+              <div class="emoji">🎨</div>
+              <div class="name">Painting</div>
+            </div>
+            <div class="task-tile">
+              <div class="emoji">🧪</div>
+              <div class="name">Testing</div>
+            </div>
+          </div>
+
+          <button class="btn-primary" data-jump="mount-4">Continue</button>
+        </div>
+      </div>
+
+      <!-- SCREEN: MOUNT 4 (Confirm) -->
+      <div class="screen" id="screen-mount-4">
+        <div class="statusbar"><span>9:38</span><span class="icons"><span>•••</span><span>📶</span><span>🔋</span></span></div>
+        <div class="screen-content">
+          <div class="nav-top">
+            <div class="back" data-jump="mount-3">‹</div>
+            <div class="step-badge">Step 4 of 4</div>
+          </div>
+          <h1 class="screen-title">Confirm <em>mount</em></h1>
+          <p class="screen-sub">Review and log this mount.</p>
+
+          <div class="summary-card">
+            <div class="summary-row">
+              <span class="label">Camera</span>
+              <span class="value">CAM-001</span>
+            </div>
+            <div class="summary-row">
+              <span class="label">Worker</span>
+              <span class="value">W-007 <em>(new)</em></span>
+            </div>
+            <div class="summary-row">
+              <span class="label">Task</span>
+              <span class="value">Spring Fitting</span>
+            </div>
+            <div class="summary-row">
+              <span class="label">Time</span>
+              <span class="value">9:38 AM</span>
+            </div>
+            <div class="summary-row">
+              <span class="label">Reason</span>
+              <span class="value">Initial mount</span>
+            </div>
+          </div>
+
+          <button class="btn-primary" data-jump="mount-success">Confirm &amp; log mount</button>
+          <div style="height:10px;"></div>
+          <button class="btn-secondary" data-jump="mount-1">Discard</button>
+        </div>
+      </div>
+
+      <!-- SCREEN: MOUNT SUCCESS -->
+      <div class="screen" id="screen-mount-success">
+        <div class="statusbar"><span>9:38</span><span class="icons"><span>•••</span><span>📶</span><span>🔋</span></span></div>
+        <div class="success-content">
+          <div class="success-icon">✓</div>
+          <div class="success-title">Mount <em>logged</em></div>
+          <div class="success-sub">CAM-001 is now recording with W-007 doing Spring Fitting.</div>
+          <div class="success-stats"><strong>19</strong> cameras mounted today</div>
+          <div class="success-actions">
+            <button class="btn-primary" data-jump="mount-1">Mount another camera</button>
+            <button class="btn-secondary" data-jump="home">Back to home</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN: SDTAG 1 -->
+      <div class="screen" id="screen-sdtag-1">
+        <div class="statusbar"><span>5:42</span><span class="icons"><span>•••</span><span>📶</span><span>🔋</span></span></div>
+        <div class="screen-content">
+          <div class="nav-top">
+            <div class="back" data-jump="home">‹</div>
+            <div class="step-badge">Step 1 of 2</div>
+          </div>
+          <h1 class="screen-title">Scan the <em>camera</em></h1>
+          <p class="screen-sub">Pick up ONE camera. Scan its QR. Don't bulk this.</p>
+
+          <div class="scan-area">
+            <div class="scan-viewfinder">
+              <i></i>
+              <div class="line"></div>
+            </div>
+            <div class="scan-label">Centre the camera's QR</div>
+          </div>
+
+          <div class="instruction"><strong>Critical:</strong> One camera at a time. Sloppy pairings get flagged in QC.</div>
+
+          <button class="btn-primary" data-jump="sdtag-2">Simulate scan → CAM-001</button>
+        </div>
+      </div>
+
+      <!-- SCREEN: SDTAG 2 -->
+      <div class="screen" id="screen-sdtag-2">
+        <div class="statusbar"><span>5:43</span><span class="icons"><span>•••</span><span>📶</span><span>🔋</span></span></div>
+        <div class="screen-content">
+          <div class="nav-top">
+            <div class="back" data-jump="sdtag-1">‹</div>
+            <div class="step-badge">Step 2 of 2</div>
+          </div>
+          <h1 class="screen-title">Scan the <em>SD case</em></h1>
+
+          <div class="summary-card" style="margin-bottom:16px;">
+            <div class="summary-row">
+              <span class="label">Camera</span>
+              <span class="value">CAM-001 ✓</span>
+            </div>
+          </div>
+
+          <p class="screen-sub">Now scan the SD card case where you'll place the card.</p>
+
+          <div class="scan-area">
+            <div class="scan-viewfinder">
+              <i></i>
+              <div class="line"></div>
+            </div>
+            <div class="scan-label">Centre the SD case QR</div>
+          </div>
+
+          <button class="btn-primary" data-jump="sdtag-success">Simulate scan → BOX-007</button>
+        </div>
+      </div>
+
+      <!-- SCREEN: SDTAG SUCCESS -->
+      <div class="screen" id="screen-sdtag-success">
+        <div class="statusbar"><span>5:44</span><span class="icons"><span>•••</span><span>📶</span><span>🔋</span></span></div>
+        <div class="success-content">
+          <div class="success-icon">✓</div>
+          <div class="success-title">Pairing <em>logged</em></div>
+          <div class="success-sub">CAM-001 ↔ BOX-007 linked. Now extract the SD and drop it in the case.</div>
+          <div class="success-stats"><strong>12 / 18</strong> cameras tagged tonight</div>
+          <div class="success-actions">
+            <button class="btn-primary" data-jump="sdtag-1">Tag the next camera</button>
+            <button class="btn-secondary" data-jump="home">Back to home</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN: ACTIVE CAMERAS -->
+      <div class="screen" id="screen-active-cams">
+        <div class="statusbar"><span>11:24</span><span class="icons"><span>•••</span><span>📶</span><span>🔋</span></span></div>
+        <div class="screen-content">
+          <div class="nav-top">
+            <div class="back" data-jump="home">‹</div>
+            <div style="font-size:13px;color:var(--grey-500);">18 active</div>
+          </div>
+          <h1 class="screen-title">Active <em>cameras</em></h1>
+          <p class="screen-sub">All cameras currently mounted on workers.</p>
+
+          <div class="list-row">
+            <div class="row-icon">📷</div>
+            <div class="meta">
+              <div class="top">CAM-001 · W-007</div>
+              <div class="bot">Spring Fitting</div>
+            </div>
+            <div class="time"><strong>9:38</strong>AM</div>
+          </div>
+          <div class="list-row">
+            <div class="row-icon">📷</div>
+            <div class="meta">
+              <div class="top">CAM-002 · W-012</div>
+              <div class="bot">QC Inspection</div>
+            </div>
+            <div class="time"><strong>9:42</strong>AM</div>
+          </div>
+          <div class="list-row">
+            <div class="row-icon">📷</div>
+            <div class="meta">
+              <div class="top">CAM-003 · W-003</div>
+              <div class="bot">Packing</div>
+            </div>
+            <div class="time"><strong>9:51</strong>AM</div>
+          </div>
+          <div class="list-row">
+            <div class="row-icon">📷</div>
+            <div class="meta">
+              <div class="top">CAM-004 · W-019</div>
+              <div class="bot">Assembly</div>
+            </div>
+            <div class="time"><strong>10:02</strong>AM</div>
+          </div>
+          <div class="list-row">
+            <div class="row-icon">📷</div>
+            <div class="meta">
+              <div class="top">CAM-005 · W-007</div>
+              <div class="bot">Spring Fitting</div>
+            </div>
+            <div class="time"><strong>10:14</strong>AM</div>
+          </div>
+          <div class="list-row">
+            <div class="row-icon">📷</div>
+            <div class="meta">
+              <div class="top">CAM-006 · W-022</div>
+              <div class="bot">Painting</div>
+            </div>
+            <div class="time"><strong>10:31</strong>AM</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN: EOD -->
+      <div class="screen" id="screen-eod">
+        <div class="statusbar"><span>5:48</span><span class="icons"><span>•••</span><span>📶</span><span>🔋</span></span></div>
+        <div class="screen-content">
+          <div class="nav-top">
+            <div class="back" data-jump="home">‹</div>
+            <div style="font-size:13px;color:var(--grey-500);">Day 3 wrap-up</div>
+          </div>
+          <h1 class="screen-title">End of <em>day</em></h1>
+
+          <div class="eod-hero">
+            <div class="eod-big">18<em>/18</em></div>
+            <div class="eod-big-label">Cameras mounted &amp; tagged</div>
+          </div>
+
+          <div class="eod-recon">
+            <div class="check">✓</div>
+            <div>
+              <div class="label">Reconciliation OK</div>
+              <div class="sub">Every mount has a paired SD case</div>
+            </div>
+          </div>
+
+          <div class="eod-section-title">Today's summary</div>
+          <div class="eod-row"><span class="lbl">Total mounts</span><span class="val">42</span></div>
+          <div class="eod-row"><span class="lbl">Unique workers</span><span class="val">18</span></div>
+          <div class="eod-row"><span class="lbl">Re-scans (breaks / shifts)</span><span class="val">24</span></div>
+          <div class="eod-row"><span class="lbl">SD cases tagged</span><span class="val">18</span></div>
+
+          <div style="margin-top:32px;">
+            <button class="btn-primary">Submit end-of-day report</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script>
+  const SCREEN_META = {
+    'login': { title: '01 · Login', note: "Operator's first screen. Sign in with Google account." },
+    'project-picker': { title: '02 · Project picker', note: 'Shown only if operator is assigned to multiple active projects.' },
+    'home': { title: '03 · Home dashboard', note: 'Hub of the app. Project info, today\'s stats, two main actions.' },
+    'mount-1': { title: '04 · Mount step 1', note: 'Scan camera QR. First step of the mount procedure.' },
+    'mount-2': { title: '05 · Mount step 2', note: 'Worker identification via fingerprint (V2) or QR card (V1).' },
+    'mount-3': { title: '06 · Mount step 3', note: 'Pick the task from a project-specific list.' },
+    'mount-4': { title: '07 · Mount step 4', note: 'Review and log. Last chance to fix anything.' },
+    'mount-success': { title: '08 · Mount logged', note: 'Confirmation. Quick path to mount another.' },
+    'sdtag-1': { title: '09 · SD Tag step 1', note: 'Evening pairing. Scan camera QR. One at a time.' },
+    'sdtag-2': { title: '10 · SD Tag step 2', note: 'Now scan the SD case to pair.' },
+    'sdtag-success': { title: '11 · Pairing logged', note: 'Confirmation. Loop to the next camera.' },
+    'active-cams': { title: '12 · Active cameras', note: 'See all currently-mounted cameras with worker + task + time.' },
+    'eod': { title: '13 · End of day', note: 'Reconciliation + summary. Operator submits before leaving site.' },
+  };
+
+  function show(screen) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen-' + screen).classList.add('active');
+    document.querySelectorAll('.sidebar .item').forEach(i => i.classList.remove('active'));
+    const sideItem = document.querySelector(`.sidebar .item[data-screen="${screen}"]`);
+    if (sideItem) sideItem.classList.add('active');
+    const meta = SCREEN_META[screen];
+    if (meta) {
+      document.getElementById('frame-title-display').innerHTML = 'Screen <strong>' + meta.title + '</strong>';
+      document.getElementById('frame-note-display').textContent = meta.note;
+    }
+  }
+
+  document.querySelectorAll('.sidebar .item').forEach(i => {
+    i.addEventListener('click', e => show(e.currentTarget.dataset.screen));
+  });
+  document.querySelectorAll('[data-jump]').forEach(b => {
+    b.addEventListener('click', e => show(e.currentTarget.dataset.jump));
+  });
+</script>
+
+</body>
+</html>

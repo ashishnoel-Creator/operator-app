@@ -1,0 +1,99 @@
+name: Backend Deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend-deploy.yml'
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment to deploy'
+        required: true
+        default: 'dev'
+        type: choice
+        options: [dev, staging, prod]
+
+permissions:
+  id-token: write   # for AWS OIDC
+  contents: read
+
+env:
+  AWS_REGION: ap-south-1
+  PROJECT: humyn-operator
+  ENVIRONMENT: ${{ github.event.inputs.environment || 'dev' }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          # See infra/github_oidc.tf — Terraform provisions this role.
+          # If you haven't applied yet, comment this out and use AWS_ACCESS_KEY_ID/SECRET_ACCESS_KEY secrets instead.
+          role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/${{ env.PROJECT }}-${{ env.ENVIRONMENT }}-github-actions
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Login to ECR
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build, tag, and push Docker image
+        env:
+          ECR_REGISTRY: ${{ steps.ecr.outputs.registry }}
+        run: |
+          IMAGE_REPO="$ECR_REGISTRY/${PROJECT}-${ENVIRONMENT}-api"
+          SHORT_SHA="${GITHUB_SHA:0:7}"
+
+          docker build \
+            -t "$IMAGE_REPO:$SHORT_SHA" \
+            -t "$IMAGE_REPO:latest" \
+            .
+
+          docker push "$IMAGE_REPO:$SHORT_SHA"
+          docker push "$IMAGE_REPO:latest"
+
+          echo "Pushed $IMAGE_REPO:$SHORT_SHA"
+
+      - name: Force ECS new-deployment
+        run: |
+          aws ecs update-service \
+            --cluster "${PROJECT}-${ENVIRONMENT}-cluster" \
+            --service "${PROJECT}-${ENVIRONMENT}-api" \
+            --force-new-deployment \
+            --region "$AWS_REGION" \
+            --no-cli-pager
+
+      - name: Wait for service to stabilize
+        run: |
+          aws ecs wait services-stable \
+            --cluster "${PROJECT}-${ENVIRONMENT}-cluster" \
+            --services "${PROJECT}-${ENVIRONMENT}-api" \
+            --region "$AWS_REGION"
+
+      - name: Smoke test ALB
+        run: |
+          ALB_DNS=$(aws elbv2 describe-load-balancers \
+            --names "${PROJECT}-${ENVIRONMENT}-alb" \
+            --query 'LoadBalancers[0].DNSName' \
+            --output text \
+            --region "$AWS_REGION")
+          echo "Hitting http://$ALB_DNS/health"
+          for i in {1..30}; do
+            if curl -fsS "http://$ALB_DNS/health"; then
+              echo
+              echo "Deployed: image=${GITHUB_SHA:0:7}"
+              exit 0
+            fi
+            sleep 4
+          done
+          echo "Smoke test failed"
+          exit 1
